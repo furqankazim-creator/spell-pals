@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
+import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
 import ScreenShell from '../components/ScreenShell';
 import { HOPE_BRIDGE, openHopeBridgeEmail, openHopeBridgeWebsite } from '../data/hopeBridge';
@@ -9,8 +9,7 @@ export default function HopeBridgePromo() {
 
   return (
     <ScreenShell max={820} onBack={goBack} backLabel="← Back">
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
-        <View style={styles.inner}>
+      <View style={styles.inner}>
 
           {/* Header */}
           <View style={styles.headerRow}>
@@ -91,8 +90,7 @@ export default function HopeBridgePromo() {
             </View>
           </View>
 
-        </View>
-      </ScrollView>
+      </View>
     </ScreenShell>
   );
 }
@@ -212,9 +210,10 @@ const styles = StyleSheet.create({
     color: '#242331',
   },
 
-  actionsRow: { flexDirection: 'row', gap: 10 },
+  actionsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   buttonYellow: {
-    flex: 1,
+    flexGrow: 1,
+    flexBasis: 140,
     backgroundColor: '#FDCB36',
     borderWidth: 0,
     borderBottomWidth: 4,
@@ -236,7 +235,8 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   buttonWhite: {
-    flex: 1,
+    flexGrow: 1,
+    flexBasis: 120,
     backgroundColor: '#FFFFFF',
     borderWidth: 0,
     borderBottomWidth: 4,

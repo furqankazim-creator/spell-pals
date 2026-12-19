@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
-import { Pressable, StyleSheet, Text, View, ScrollView } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { getStageById, getStagesForLevel, MapStage } from '../data/mapStages';
 import { useStore } from '../store/useStore';
@@ -195,7 +195,7 @@ export default function QuestScreen() {
 
   return (
     <ScreenShell tabs={false} max={640} onBack={() => router.replace('/map')} backLabel="← Map">
-      <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
+      <View style={styles.container}>
         {/* Top Header Card */}
         <View style={styles.headerCard}>
           <View style={styles.headerRow}>
@@ -286,8 +286,19 @@ export default function QuestScreen() {
               {/* Target letter slots */}
               <View style={styles.slotRow}>
                 {curQ.word.split('').map((_, idx) => (
-                  <View key={idx} style={styles.slot}>
-                    <Text style={styles.slotText}>
+                  <View
+                    key={idx}
+                    style={[
+                      styles.slot,
+                      curQ.word.length > 6 && { width: 38, height: 48 },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.slotText,
+                        curQ.word.length > 6 && { fontSize: 22 },
+                      ]}
+                    >
                       {slots[idx] ? slots[idx].toUpperCase() : ''}
                     </Text>
                   </View>
@@ -350,8 +361,7 @@ export default function QuestScreen() {
           onPress={() => router.replace('/map')}
           color={colors.muted}
         />
-        <View style={{ height: 32 }} />
-      </ScrollView>
+      </View>
     </ScreenShell>
   );
 }
@@ -584,6 +594,7 @@ const styles = StyleSheet.create({
   },
   slotRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 8,
     justifyContent: 'center',
     marginBottom: 14,

@@ -293,6 +293,7 @@ export default function MapScreen() {
           const got = stars[s.id] ?? 0;
           const unlocked = isStageUnlocked(s.lockNumber, stars, stages);
           const isCur = k === activeLockIdx && unlocked;
+          const isCentered = Math.abs(p.x - W / 2) < 30;
           const nodeLeft = p.x < W / 2;
 
           return (
@@ -311,7 +312,11 @@ export default function MapScreen() {
                 <View
                   style={[
                     styles.hereBadge,
-                    nodeLeft ? { left: 70 + r + 6 } : { right: 70 + r + 6 },
+                    isCentered
+                      ? { top: -46, left: 5 }
+                      : nodeLeft
+                      ? { left: 70 + r + 6 }
+                      : { right: 70 + r + 6 },
                   ]}
                 >
                   <View style={styles.hereAvatar}>

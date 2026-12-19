@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { ROUNDS, pickProgressiveWords, shuffle, vowelIndex } from '../lib/game';
 import { BOSS_ROUNDS } from '../data/mapStages';
@@ -40,6 +40,8 @@ interface RoundBreakInfo {
 /** One round engine for the letter games, scaled to the child's level with progressive round-by-round complexity. */
 export default function GameScreen({ game }: { game: GameId }) {
   const router = useRouter();
+  const { width: screenWidth } = useWindowDimensions();
+  const compactMobile = screenWidth < 430;
   const { word: forced, stage, boss } = useLocalSearchParams<{ word?: string; stage?: string; boss?: string }>();
   const TOTAL = boss === '1' ? BOSS_ROUNDS : ROUNDS;
   const recordStage = useStore((s) => s.recordStage);
@@ -294,10 +296,11 @@ export default function GameScreen({ game }: { game: GameId }) {
   }
 
   const long = word.word.length > 7;
-  const slotW = long ? 34 : 56;
-  const tileSize = long ? 52 : 64;
+  const medium = word.word.length >= 6;
+  const slotW = long ? 34 : medium && compactMobile ? 42 : 54;
+  const tileSize = long ? 50 : compactMobile ? 56 : 64;
   const blanked = (() => { const i = vowelIndex(word.word); return `${word.word.slice(0, i)}_${word.word.slice(i + 1)}`; })();
-  const smallPics = matchChoices.length > 4;
+  const smallPics = matchChoices.length > 4 || compactMobile;
 
   return (
     <ScreenShell tabs={false} max={820} onBack={() => router.replace(stage ? '/map' : '/')} backLabel="← Back">
@@ -438,124 +441,141 @@ export default function GameScreen({ game }: { game: GameId }) {
       </Pressable>
 
       {/* ─────────────────── ROUND CLEARED VICTORY OVERLAY ─────────────────── */}
-      {clearedOverlay && (
-        <View style={styles.clearedOverlay}>
-          <View style={styles.clearedModal}>
-            <View style={styles.clearedStarCircle}>
-              <Text style={{ fontSize: 36 }}>⭐</Text>
-            </View>
-            <Text style={styles.clearedTitle}>Round {clearedOverlay.roundIndex + 1} Cleared!</Text>
-
-            <View style={styles.clearedWordCard}>
-              <Pic emoji={clearedOverlay.word.emoji} size={64} />
-              <View style={{ marginLeft: 12 }}>
-                <Text style={styles.clearedWordText}>{clearedOverlay.word.word.toUpperCase()}</Text>
-                <Text style={styles.clearedWordBadge}>
-                  {clearedOverlay.perfect ? '✨ Perfect! No hints needed' : '🎉 Word Mastered!'}
-                </Text>
+      <Modal
+        visible={Boolean(clearedOverlay)}
+        transparent
+        animationType="fade"
+        onRequestClose={advanceNextRound}
+      >
+        {clearedOverlay ? (
+          <View style={styles.clearedOverlay}>
+            <View style={styles.clearedModal}>
+              <View style={styles.clearedStarCircle}>
+                <Text style={{ fontSize: 36 }}>⭐</Text>
               </View>
-            </View>
+              <Text style={styles.clearedTitle}>Round {clearedOverlay.roundIndex + 1} Cleared!</Text>
 
-            <View style={styles.clearedStatsRow}>
-              <View style={styles.streakBadge}>
-                <Text style={{ fontSize: 14 }}>🔥</Text>
-                <Text style={styles.streakText}>{clearedOverlay.streak} Streak</Text>
+              <View style={styles.clearedWordCard}>
+                <Pic emoji={clearedOverlay.word.emoji} size={64} />
+                <View style={{ marginLeft: 12, flex: 1 }}>
+                  <Text style={styles.clearedWordText}>{clearedOverlay.word.word.toUpperCase()}</Text>
+                  <Text style={styles.clearedWordBadge}>
+                    {clearedOverlay.perfect ? '✨ Perfect! No hints needed' : '🎉 Word Mastered!'}
+                  </Text>
+                </View>
               </View>
-              <View style={styles.xpBadge}>
-                <Text style={styles.xpText}>+{clearedOverlay.xp} XP</Text>
+
+              <View style={styles.clearedStatsRow}>
+                <View style={styles.streakBadge}>
+                  <Text style={{ fontSize: 14 }}>🔥</Text>
+                  <Text style={styles.streakText}>{clearedOverlay.streak} Streak</Text>
+                </View>
+                <View style={styles.xpBadge}>
+                  <Text style={styles.xpText}>+{clearedOverlay.xp} XP</Text>
+                </View>
               </View>
-            </View>
 
-            <View style={styles.nextTeaserBox}>
-              <Text style={styles.nextTeaserLabel}>Up Next:</Text>
-              <Text style={styles.nextTeaserBadge}>{clearedOverlay.nextBadge} 🚀</Text>
-            </View>
+              <View style={styles.nextTeaserBox}>
+                <Text style={styles.nextTeaserLabel}>Up Next:</Text>
+                <Text style={styles.nextTeaserBadge}>{clearedOverlay.nextBadge} 🚀</Text>
+              </View>
 
-            <Pressable onPress={advanceNextRound} style={styles.continueBtn}>
-              <Text style={styles.continueBtnText}>Next Challenge ➔</Text>
-            </Pressable>
+              <Pressable onPress={advanceNextRound} style={styles.continueBtn}>
+                <Text style={styles.continueBtnText}>Next Challenge ➔</Text>
+              </Pressable>
+            </View>
           </View>
-        </View>
-      )}
+        ) : null}
+      </Modal>
 
       {/* ─────────────────── MAJOR 3-ROUND BREAK MODAL ─────────────────── */}
-      {roundBreak && (
-        <View style={styles.roundBreakOverlay}>
-          <View style={styles.roundBreakModal}>
-            <View style={styles.roundBreakHeader}>
-              <View style={styles.roundBreakCrown}>
-                <Text style={{ fontSize: 42 }}>
-                  {roundBreak.completedRound === 1 ? '🌱' : '⚡'}
+      <Modal
+        visible={Boolean(roundBreak)}
+        transparent
+        animationType="fade"
+        onRequestClose={startNextMajorRound}
+      >
+        {roundBreak ? (
+          <View style={styles.roundBreakOverlay}>
+            <View style={styles.roundBreakModal}>
+              <View style={styles.roundBreakHeader}>
+                <View style={styles.roundBreakCrown}>
+                  <Text style={{ fontSize: 42 }}>
+                    {roundBreak.completedRound === 1 ? '🌱' : '⚡'}
+                  </Text>
+                </View>
+                <Text style={styles.roundBreakTitle}>
+                  Round {roundBreak.completedRound} Complete!
+                </Text>
+                <Text style={styles.roundBreakSubtitle}>
+                  {roundBreak.completedRound === 1
+                    ? 'Fantastic start! You conquered the Warm-Up.'
+                    : 'Incredible power! You crushed the Core Challenge.'}
                 </Text>
               </View>
-              <Text style={styles.roundBreakTitle}>
-                Round {roundBreak.completedRound} Complete!
-              </Text>
-              <Text style={styles.roundBreakSubtitle}>
-                {roundBreak.completedRound === 1
-                  ? 'Fantastic start! You conquered the Warm-Up.'
-                  : 'Incredible power! You crushed the Core Challenge.'}
-              </Text>
-            </View>
 
-            {/* Words Mastered in this Round */}
-            <View style={styles.roundBreakWordsBox}>
-              <Text style={styles.roundBreakWordsLabel}>
-                Words Mastered in Round {roundBreak.completedRound}:
-              </Text>
-              <View style={styles.roundBreakWordsList}>
-                {roundBreak.wordsMastered.map((w, idx) => (
-                  <View key={`${w.word}-${idx}`} style={styles.masteredWordChip}>
-                    <Pic emoji={w.emoji} imageUri={w.imageUri} size={28} />
-                    <Text style={styles.masteredWordText}>{w.word.toUpperCase()}</Text>
-                    <Text style={styles.masteredCheck}>✓</Text>
-                  </View>
-                ))}
+              {/* Words Mastered in this Round */}
+              <View style={styles.roundBreakWordsBox}>
+                <Text style={styles.roundBreakWordsLabel}>
+                  Words Mastered in Round {roundBreak.completedRound}:
+                </Text>
+                <View style={styles.roundBreakWordsList}>
+                  {roundBreak.wordsMastered.map((w, idx) => (
+                    <View key={`${w.word}-${idx}`} style={styles.masteredWordChip}>
+                      <Pic emoji={w.emoji} imageUri={w.imageUri} size={28} />
+                      <Text style={styles.masteredWordText}>{w.word.toUpperCase()}</Text>
+                      <Text style={styles.masteredCheck}>✓</Text>
+                    </View>
+                  ))}
+                </View>
               </View>
-            </View>
 
-            {/* Stats Row */}
-            <View style={styles.roundBreakStatsRow}>
-              <View style={styles.roundStatCard}>
-                <Text style={styles.roundStatIcon}>🔥</Text>
-                <Text style={styles.roundStatValue}>{roundBreak.streak}</Text>
-                <Text style={styles.roundStatLabel}>Streak</Text>
+              {/* Stats Row */}
+              <View style={styles.roundBreakStatsRow}>
+                <View style={styles.roundStatCard}>
+                  <Text style={styles.roundStatIcon}>🔥</Text>
+                  <Text style={styles.roundStatValue}>{roundBreak.streak}</Text>
+                  <Text style={styles.roundStatLabel}>Streak</Text>
+                </View>
+                <View style={styles.roundStatCard}>
+                  <Text style={styles.roundStatIcon}>⭐</Text>
+                  <Text style={styles.roundStatValue}>+{roundBreak.xp}</Text>
+                  <Text style={styles.roundStatLabel}>XP Earned</Text>
+                </View>
               </View>
-              <View style={styles.roundStatCard}>
-                <Text style={styles.roundStatIcon}>⭐</Text>
-                <Text style={styles.roundStatValue}>+{roundBreak.xp}</Text>
-                <Text style={styles.roundStatLabel}>XP Earned</Text>
+
+              {/* Next Round Invitation */}
+              <View style={styles.roundNextInviteCard}>
+                <Text style={styles.roundNextInviteTitle}>
+                  Ready for Round {roundBreak.nextRound}?
+                </Text>
+                <Text style={styles.roundNextInviteDesc}>
+                  {roundBreak.nextRound === 2
+                    ? 'Round 2: Power Up Challenge with faster clues & extra XP!'
+                    : 'Round 3: Grand Star Boss! Conquer to claim your Victory Star & Sticker!'}
+                </Text>
               </View>
+
+              {/* Action Buttons */}
+              <Pressable onPress={startNextMajorRound} style={styles.startNextRoundBtn}>
+                <Text style={styles.startNextRoundBtnText}>
+                  {roundBreak.nextRound === 2 ? '🚀 Start Round 2 ➔' : '👑 Start Final Round 3 ➔'}
+                </Text>
+              </Pressable>
+
+              <Pressable
+                onPress={() => {
+                  setRoundBreak(null);
+                  router.replace(stage ? '/map' : '/');
+                }}
+                style={styles.takeBreakBtn}
+              >
+                <Text style={styles.takeBreakBtnText}>Take a Break / ← Home</Text>
+              </Pressable>
             </View>
-
-            {/* Next Round Invitation */}
-            <View style={styles.roundNextInviteCard}>
-              <Text style={styles.roundNextInviteTitle}>
-                Ready for Round {roundBreak.nextRound}?
-              </Text>
-              <Text style={styles.roundNextInviteDesc}>
-                {roundBreak.nextRound === 2
-                  ? 'Round 2: Power Up Challenge with faster clues & extra XP!'
-                  : 'Round 3: Grand Star Boss! Conquer to claim your Victory Star & Sticker!'}
-              </Text>
-            </View>
-
-            {/* Action Buttons */}
-            <Pressable onPress={startNextMajorRound} style={styles.startNextRoundBtn}>
-              <Text style={styles.startNextRoundBtnText}>
-                {roundBreak.nextRound === 2 ? '🚀 Start Round 2 ➔' : '👑 Start Final Round 3 ➔'}
-              </Text>
-            </Pressable>
-
-            <Pressable
-              onPress={() => router.replace(stage ? '/map' : '/')}
-              style={styles.takeBreakBtn}
-            >
-              <Text style={styles.takeBreakBtnText}>Take a Break / ← Home</Text>
-            </Pressable>
           </View>
-        </View>
-      )}
+        ) : null}
+      </Modal>
     </ScreenShell>
   );
 }
@@ -604,14 +624,15 @@ const styles = StyleSheet.create({
   },
   threeRoundsTrack: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: '#F8FAFC',
     borderRadius: 16,
     paddingVertical: 6,
-    paddingHorizontal: 8,
+    paddingHorizontal: 6,
     marginBottom: 10,
-    gap: 6,
+    gap: 4,
   },
   roundPill: {
     flexDirection: 'row',
@@ -620,9 +641,9 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1.5,
     borderColor: '#E2E8F0',
-    paddingHorizontal: 8,
+    paddingHorizontal: 7,
     paddingVertical: 3,
-    gap: 4,
+    gap: 3,
   },
   roundPillActive: {
     backgroundColor: '#FEF3C7',
@@ -723,16 +744,11 @@ const styles = StyleSheet.create({
 
   /* Round Cleared Modal */
   clearedOverlay: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    left: 0,
-    right: 0,
-    backgroundColor: 'rgba(15, 23, 42, 0.45)',
+    flex: 1,
+    backgroundColor: 'rgba(15, 23, 42, 0.5)',
     alignItems: 'center',
     justifyContent: 'center',
     padding: 20,
-    zIndex: 99,
   },
   clearedModal: {
     width: '100%',
@@ -868,16 +884,11 @@ const styles = StyleSheet.create({
 
   /* Major 3-Round Break Modal */
   roundBreakOverlay: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    left: 0,
-    right: 0,
+    flex: 1,
     backgroundColor: 'rgba(15, 23, 42, 0.65)',
     alignItems: 'center',
     justifyContent: 'center',
     padding: 16,
-    zIndex: 100,
   },
   roundBreakModal: {
     width: '100%',

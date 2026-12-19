@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, ScrollView, Pressable, Linking } from 'react-native';
+import { View, Text, StyleSheet, Pressable, Linking } from 'react-native';
 import { useRouter } from 'expo-router';
 import ScreenShell from '../components/ScreenShell';
 
@@ -7,6 +7,7 @@ export default function BloomFocusShowcase() {
 
   const handleBack = () => {
     if (router.canGoBack()) router.back();
+    else router.replace('/');
   };
 
   const handleRequestAccess = () => {
@@ -18,8 +19,8 @@ export default function BloomFocusShowcase() {
   };
 
   return (
-      <ScreenShell max={820} onBack={handleBack} backLabel="← Back">
-      <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+    <ScreenShell max={820} onBack={handleBack} backLabel="← Back">
+      <View style={styles.scrollContent}>
         {/* 1. HERO BANNER */}
         <View style={styles.heroCard}>
           <View style={styles.heroTopRow}>
@@ -201,7 +202,7 @@ export default function BloomFocusShowcase() {
             <Text style={styles.footerLinkText}>About Hope Bridge Digital ›</Text>
           </Pressable>
         </View>
-      </ScrollView>
+      </View>
     </ScreenShell>
   );
 }
@@ -352,7 +353,9 @@ const styles = StyleSheet.create({
 
   grid: { width: '100%', flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   gridCard: {
-    width: '48%',
+    flexGrow: 1,
+    flexBasis: '46%',
+    minWidth: 145,
     backgroundColor: '#FFFFFF',
     borderRadius: 18,
     padding: 14,
@@ -380,8 +383,8 @@ const styles = StyleSheet.create({
     lineHeight: 16,
   },
 
-  ecosystemRow: { width: '100%', flexDirection: 'row', gap: 10 },
-  ecoCard: { flex: 1, borderRadius: 18, padding: 14 },
+  ecosystemRow: { width: '100%', flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  ecoCard: { flexGrow: 1, flexBasis: 240, borderRadius: 18, padding: 14 },
   ecoTag: {
     fontSize: 11,
     fontFamily: 'Baloo2_800ExtraBold',
