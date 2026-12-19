@@ -36,7 +36,7 @@ reaction ("Great job!", "Try again!").
 
 ## Stories
 
-30 stories, 6 per level (5 written stories + 1 **personal story** that uses the child's name and buddy).
+35 stories, 6–8 per level (including 1 **personal story** per level that uses the child's name and buddy).
 Each story has a picture on every page, **Read to me** with word highlighting, tap-a-word, 2–3 questions, and 1–3 stars.
 Words the child taps or misses feed back into the spelling games. Story text lives in `src/data/stories.ts`.
 
@@ -45,7 +45,7 @@ Recorded narration is optional: see `assets/narration/README.md`.
 ## Project layout
 
 - `app/` Expo Router routes · `src/screens`, `src/components` UI · `src/store/useStore.ts` progress (saved on the device)
-- `src/data` words, stories, levels, rhymes · `content/words.json` the 332 words
+- `src/data` words, stories, levels, rhymes · `content/words.json` the 558 words
 - `src/lib/audio.ts` sound effects, text-to-speech, read-aloud · `assets/sounds` (made by `scripts/make-sounds.js`)
 - `assets/emoji` the picture files (Noto Emoji, Apache-2.0; downloaded by `scripts/fetch-emoji.py`)
 - `scripts/build-content.py` builds `content/words.json` (levels 4–5 added to the original 208 words)

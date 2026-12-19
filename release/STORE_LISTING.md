@@ -28,12 +28,12 @@ them back, and moves up a level when your child is ready.
 • Rhyme Time — find the word that sounds the same
 • Memory Match — flip the cards and find the pairs
 
-**30 picture stories**
+**35 picture stories**
 Stories for every level, including personal stories that star your child and their buddy. Press "Read to me" and each word
 lights up as it is read, tap any word to hear it, then answer fun questions to earn stars.
 
 **An adventure map**
-Three worlds, fifteen stages and three boss stages. Every stage opens the next one.
+Five worlds, twenty stages and two boss stages. Every stage opens the next one.
 
 **Kind and encouraging**
 Happy sounds and a friendly voice cheer every right answer. Wrong answers get a gentle "Try again!" and a hint, never a

@@ -1,0 +1,54 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;font-family:"Baloo 2","Arial Rounded MT Bold","Avenir Next",Arial,sans-serif;font-weight:700}
+body{width:866px;height:1118px;background:linear-gradient(160deg,#e3f6ff,#dcd9ff);position:relative;overflow:hidden;color:#2B2A52}
+.phone{position:absolute;border:9px solid #111;border-radius:52px;overflow:hidden;box-shadow:0 30px 60px rgba(60,60,140,.35)}
+.front{left:30px;top:50px;width:420px;height:900px;transform:rotate(-4deg);background:linear-gradient(#87CEEB,#D6F3FF 45%,#FFFBF2)}
+.back{left:430px;top:200px;width:380px;height:820px;transform:rotate(3deg);background:linear-gradient(#DCD9FF,#D3D9FF)}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:30px;background:#111;border-radius:20px}
+.status{display:flex;justify-content:space-between;padding:16px 30px 0;font-size:15px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 16px 8px}
+.pill{background:#fff;border-radius:999px;padding:6px 14px 6px 8px;display:flex;gap:8px;align-items:center;box-shadow:0 3px 8px rgba(0,0,0,.08)}
+.pill .av{font-size:26px}.pill small{display:block;font-size:11px;color:#C98A10;line-height:1}.pill b{font-size:16px;line-height:1.1;display:block}
+.map{background:#FFE08A;border-radius:999px;padding:8px 16px;font-size:15px}
+.logo{text-align:center;font-size:44px;font-weight:800;margin:6px 0 0;color:#5B4BDB;letter-spacing:1px}
+.logo span{color:#FF6B6B}.sub{text-align:center;font-size:14px;color:#5F6490;margin-bottom:12px}
+.mascots{text-align:center;font-size:62px;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.g{background:#fff;border-radius:24px;padding:14px;text-align:center;box-shadow:0 4px 10px rgba(60,60,140,.1)}
+.g i{font-style:normal;font-size:38px;display:block}.g b{font-size:15px}
+.nav{position:absolute;bottom:14px;left:14px;right:14px;height:56px;background:#fff;border-radius:28px;display:flex;align-items:center;justify-content:space-around;font-size:13px;color:#5F6490;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+.nav .on{background:#F1EEFF;color:#5B4BDB;padding:10px 16px;border-radius:20px}
+.stars{text-align:center;font-size:22px;margin:10px 0}
+.q{margin:8px 16px;background:#fff;border-radius:28px;text-align:center;padding:20px 10px;box-shadow:0 4px 12px rgba(60,60,140,.12)}
+.q .pic{font-size:96px;line-height:1}.q p{font-size:13px;color:#5F6490;margin-top:6px}
+.slots{display:flex;justify-content:center;gap:8px;margin:14px 0 6px}
+.slot{width:54px;height:62px;border-radius:16px;border:3px dashed #BCAEFF;background:#F1EEFF;font-size:34px;line-height:56px;text-align:center;color:#5B4BDB}
+.slot.f{border:3px solid #9BE8B8;background:#DDF8F3;color:#16A394}
+.tiles{display:flex;justify-content:center;gap:8px;margin-top:22px}
+.tile{width:54px;height:58px;border-radius:16px;font-size:32px;line-height:58px;text-align:center;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.15)}
+.ok{margin:22px 22px 0;background:#9BE8B8;color:#1d6b42;border-radius:20px;text-align:center;padding:10px;font-size:17px}
+</style></head><body>
+<div class="phone back"><div class="island"></div>
+ <div class="status"><span>9:41</span><span>●●●</span></div>
+ <div class="top"><div class="pill"><span class="av">🦁</span><div><small>Level 1</small><b>Spell the Word</b></div></div><div class="map">⭐ 3</div></div>
+ <div class="q"><div class="pic">🐱</div><p>Tap the letters in order</p></div>
+ <div class="slots"><div class="slot f">C</div><div class="slot f">A</div><div class="slot"></div></div>
+ <div class="tiles"><div class="tile" style="background:#4D96FF">T</div><div class="tile" style="background:#FF6B6B">M</div><div class="tile" style="background:#FFC93C">P</div></div>
+ <div class="ok">Great job, keep going! 🎉</div>
+ <div class="nav"><span>Home</span><span class="on">Games</span><span>Stories</span></div>
+</div>
+<div class="phone front"><div class="island"></div>
+ <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+ <div class="top"><div class="pill"><span class="av">🐰</span><div><b>Hi, Mia!</b><small>★ 12 stickers collected</small></div></div><div class="map">🗺️ Map</div></div>
+ <div class="logo">Spell <span>Pals</span></div><div class="sub">Fun spelling &amp; reading for ages 4–9</div>
+ <div class="mascots">🦁🐰</div>
+ <div class="grid">
+  <div class="g" style="background:#FFF6D6"><i>🔤</i><b>Spell the Word</b></div>
+  <div class="g" style="background:#DDF8F3"><i>🖼️</i><b>Match the Picture</b></div>
+  <div class="g" style="background:#F1EEFF"><i>🎵</i><b>Rhyme Time</b></div>
+  <div class="g" style="background:#FFE3EA"><i>🃏</i><b>Memory Match</b></div>
+  <div class="g" style="background:#fff"><i>📖</i><b>30 Stories</b></div>
+  <div class="g" style="background:#fff"><i>🏆</i><b>Adventure Map</b></div>
+ </div>
+ <div class="nav"><span class="on">Home</span><span>Games</span><span>Stories</span><span>Rewards</span></div>
+</div></body></html>

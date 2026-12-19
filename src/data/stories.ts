@@ -148,7 +148,7 @@ export const STORIES: Story[] = [
     ['What did the ant want?', 0, ['🍰 cake', '🥧 pie', '🍯 jam']],
     ['Who got a bit of jam?', 1, ['🐜 ant', '🐝 bee', '🐸 frog']],
   ]),
-  story('friendly-dino', 2, 'The Friendly Dinosaur', '🦕', '#99F0E3', 'animals', ['dino', 'bird', 'berry'], [
+  story('friendly-dino', 2, 'The Friendly Dinosaur', '🦕', '#99F0E3', 'animals', ['dinosaur', 'bird', 'berry'], [
     ['Toby the little green dinosaur loves to run and play in the sun.', '🦕,☀️'],
     ['The big dinosaurs are stomping. Stomp, stomp! Toby wants a gentle friend.', '🦕,🌲'],
     ['A cheerful blue bird lands on Toby\'s nose. Chirp, chirp! Hello, Toby!', '🐦,🦕'],
@@ -287,7 +287,7 @@ export const STORIES: Story[] = [
   ]),
 
   // ───────────────────────── LEVEL 4 · age 7 · longer words ─────────────────────────
-  story('deep-sea', 4, 'The Deep Sea Secret', '🌊', '#BAE6FD', 'adventure', ['turtle', 'coral', 'ocean'], [
+  story('deep-sea', 4, 'The Deep Sea Secret', '🌊', '#BAE6FD', 'adventure', ['turtle', 'crab', 'shark'], [
     ['Coral the baby sea turtle swims through the sparkling turquoise water.', '🐢,🌊'],
     ['She glides past colourful coral reefs where clownfish play hide and seek.', '🪸,🐠'],
     ['Inside an old shipwreck, Coral spots a golden chest glowing softly in the dark.', '🚢,📦,✨'],

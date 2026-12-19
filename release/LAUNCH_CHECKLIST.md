@@ -28,7 +28,7 @@ Install the preview build (step 3) or open the app in Expo Go, then check:
 
 **Map**
 - [ ] Stage 1 opens a game; finishing it returns to the map and unlocks stage 2; locked stages say they are locked
-- [ ] The three world cards switch worlds; the boss stage has 8 rounds
+- [ ] The five world cards switch worlds; the boss stage has 8 rounds
 
 **Grown-ups**
 - [ ] The PIN screen works; a wrong PIN is refused; the weekly summary, Star Words and settings open
@@ -40,7 +40,7 @@ Install the preview build (step 3) or open the app in Expo Go, then check:
 - [ ] Play for 10 minutes without a crash or blank screen
 
 ## 2. Content review
-- [ ] A teacher or parent has read all 30 stories and their questions (`src/data/stories.ts`) and the level 4 and 5 words (`content/words.json`)
+- [ ] A teacher or parent has read all 35 stories and their questions (`src/data/stories.ts`) and the level 4 and 5 words (`content/words.json`)
 - [ ] `npx tsx scripts/verify-content.ts` prints "All content checks passed."
 
 ## 3. Build the app (needs a free Expo account)
