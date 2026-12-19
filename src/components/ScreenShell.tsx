@@ -6,7 +6,6 @@ import { colors } from '../theme/colors';
 import { useLayout } from '../lib/useLayout';
 import BottomTabs from './BottomTabs';
 import TopNav from './TopNav';
-import HopeBridgeTicker from './HopeBridgeTicker';
 
 /**
  * Light, still sky background. Phones: content + bottom tabs. Wide screens (web/tablet): top menu bar and
@@ -35,7 +34,6 @@ export default function ScreenShell({
       style={styles.safe}
     >
       <SafeAreaView style={styles.safe} edges={tabs ? ['top'] : ['top', 'bottom']}>
-        {tabs ? <HopeBridgeTicker /> : null}
         {wide ? <TopNav links={tabs} /> : null}
         {onBack ? (
           <View
