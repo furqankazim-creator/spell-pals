@@ -6,7 +6,7 @@ import { BOSS_ROUNDS } from '../data/mapStages';
 import { speak, speakSounds, playSfx, cheerCorrect, cheerWrong, cheerHint, cheerWin } from '../lib/audio';
 import { useStore } from '../store/useStore';
 import { STICKERS } from '../data/extras';
-import { WORDS, wordByName } from '../data/words';
+import { WORDS, PICTURE_WORDS, wordByName } from '../data/words';
 import { levelInfo, rulesForRound, roundStageInfo } from '../data/levels';
 import { familiesFor } from '../data/rhymes';
 import type { GameId } from '../data/extras';
@@ -135,7 +135,7 @@ export default function GameScreen({ game }: { game: GameId }) {
 
   const matchChoices = useMemo(() => {
     if (game !== 'match') return [];
-    const near = WORDS.filter((w) => w.word !== word.word && Math.abs(w.level - word.level) <= 1);
+    const near = PICTURE_WORDS.filter((w) => w.word !== word.word && Math.abs(w.level - word.level) <= 1);
     return shuffle([word, ...shuffle(near).slice(0, rules.matchChoices - 1)]);
   }, [game, word, rules.matchChoices]);
 
@@ -390,7 +390,7 @@ export default function GameScreen({ game }: { game: GameId }) {
           </View>
         </View>
       ) : (
-        <WordCard word={word} hideWord={game === 'spell' || game === 'sound'} />
+        <WordCard word={word} hideWord={game !== 'rhyme'} />
       )}
 
       {game !== 'match' ? (
@@ -419,11 +419,11 @@ export default function GameScreen({ game }: { game: GameId }) {
       {game === 'pick' || game === 'vowel' || game === 'rhyme' ? (
         <View>
           <Text style={styles.prompt}>
-            {game === 'pick' ? `What letter does “${word.word}” ${cur.mode === 'end' ? 'end' : 'start'} with?` : game === 'vowel' ? `Fill the missing vowel: ${blanked.toUpperCase()}` : `Which word rhymes with “${word.word}”?`}
+            {game === 'pick' ? `What letter does this word ${cur.mode === 'end' ? 'end' : 'start'} with?` : game === 'vowel' ? `Fill the missing vowel: ${blanked.toUpperCase()}` : `Which word rhymes with “${word.word}”?`}
           </Text>
           <View style={styles.tiles}>
             {choices.map((c) => (
-              <LetterTile key={c} letter={c} wide={game === 'rhyme'} filled={picked === c} onPress={() => tapChoice(c)} />
+              <LetterTile key={c} letter={c} wide={game === 'rhyme'} size={game === 'vowel' ? 54 : undefined} filled={picked === c} onPress={() => tapChoice(c)} />
             ))}
           </View>
         </View>

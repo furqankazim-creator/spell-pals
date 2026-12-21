@@ -33,7 +33,7 @@ Stories for every level, including personal stories that star your child and the
 lights up as it is read, tap any word to hear it, then answer fun questions to earn stars.
 
 **An adventure map**
-Five worlds, twenty stages and two boss stages. Every stage opens the next one.
+Five worlds, fifty stages and five boss stages. Every stage opens the next one.
 
 **Kind and encouraging**
 Happy sounds and a friendly voice cheer every right answer. Wrong answers get a gentle "Try again!" and a hint, never a

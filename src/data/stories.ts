@@ -49,7 +49,7 @@ export const EMOJI_NAMES: Record<string, string> = {
   '🐼': 'Pip the Panda', '🥱': 'Yawn', '🔊': 'Forest Sounds', '🎵': 'Music Tune', '😴': 'Sweet Sleep', '🎋': 'Green Bamboo',
   '🚀': 'Rainbow Rocket', '📷': 'Camera', '☁️': 'Fluffy Cloud', '🪐': 'Purple Planet', '👽': 'Friendly Alien',
   '🥕': 'Crunchy Carrot', '🧲': 'Blue Magnet', '🎁': 'Special Present', '🐧': 'Pablo the Penguin', '🏝️': 'Island',
-  '🐦': 'Singing Bird', '❄️': 'Falling Snow', '🐢': 'Timmy the Turtle', '🎈': 'Red Balloon', '😄': 'Cheerful Smile',
+  '🐦': 'Singing Bird', '❄️': 'Falling Snow', '🐢': 'Turtle', '🎈': 'Red Balloon', '😄': 'Cheerful Smile',
   '🎃': 'Giant Pumpkin', '🛴': 'Scooter', '🧑‍🌾': 'Scarecrow', '🛒': 'Wheelbarrow', '🕯️': 'Glowing Candle',
   '🎸': 'Magic Guitar', '✨': 'Glitter Sparkles', '🎹': 'Grand Piano', '🌷': 'Tulip', '👏': 'Applause',
   '🐇': 'Rosie the Rabbit', '👣': 'Footprints', '🏁': 'Finish Line', '🏆': 'Golden Trophy',

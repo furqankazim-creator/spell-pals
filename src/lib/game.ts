@@ -1,4 +1,4 @@
-import { WORDS, wordByName } from '../data/words';
+import { PICTURE_WORDS, hasClearPicture, wordByName } from '../data/words';
 import type { Word } from '../data/words';
 
 export const ROUNDS = 6;
@@ -15,8 +15,8 @@ export function shuffle<T>(arr: T[]): T[] {
 /** Word of the day: same day-number rule, but drawn from the child's own level. */
 export function wordOfTheDay(level = 1, date = new Date()): Word {
   const dayNum = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
-  const pool = WORDS.filter((w) => w.level === level);
-  return (pool.length ? pool : WORDS)[dayNum % (pool.length || WORDS.length)];
+  const pool = PICTURE_WORDS.filter((w) => w.level === level);
+  return (pool.length ? pool : PICTURE_WORDS)[dayNum % (pool.length || PICTURE_WORDS.length)];
 }
 
 export function vowelIndex(word: string): number {
@@ -45,16 +45,16 @@ export function pickWords(n: number, level = 1, focus: string[] = [], attempts: 
   const ok = (w: Word) => (only ? only(w) : true);
   const out: Word[] = [];
   const add = (w?: Word) => { if (w && ok(w) && !out.includes(w) && out.length < n) out.push(w); };
-  focus.map((name) => customWords.find((w) => w.word === name) ?? wordByName(name)).forEach(add);
+  focus.map((name) => customWords.find((w) => w.word === name) ?? (hasClearPicture(name) ? wordByName(name) : undefined)).forEach(add);
   const weakMax = Math.max(1, Math.ceil(n * 0.34));
   let weakCount = 0;
   for (const name of weakWords(attempts)) {
-    const w = wordByName(name);
+    const w = hasClearPicture(name) ? wordByName(name) : undefined;
     if (w && Math.abs(w.level - level) <= 1 && weakCount < weakMax && ok(w) && !out.includes(w)) { add(w); weakCount++; }
   }
-  if (level > 1) shuffle(WORDS.filter((w) => w.level === level - 1 && ok(w))).slice(0, 1).forEach(add);
-  shuffle(WORDS.filter((w) => w.level === level && ok(w))).forEach(add);
-  if (out.length < n) shuffle(WORDS.filter((w) => ok(w) && Math.abs(w.level - level) <= 1)).forEach(add);
+  if (level > 1) shuffle(PICTURE_WORDS.filter((w) => w.level === level - 1 && ok(w))).slice(0, 1).forEach(add);
+  shuffle(PICTURE_WORDS.filter((w) => w.level === level && ok(w))).forEach(add);
+  if (out.length < n) shuffle(PICTURE_WORDS.filter((w) => ok(w) && Math.abs(w.level - level) <= 1)).forEach(add);
   return shuffle(out.slice(0, n));
 }
 

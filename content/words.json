@@ -551,7 +551,7 @@
   },
   {
     "word": "man",
-    "emoji": "👨‍🦰",
+    "emoji": "👨",
     "level": 1,
     "sounds": [
       "mmm",
@@ -1822,7 +1822,7 @@
   },
   {
     "word": "candy",
-    "emoji": "🍭",
+    "emoji": "🍬",
     "level": 3,
     "sounds": [
       "kuh",
@@ -2054,7 +2054,7 @@
   },
   {
     "word": "doctor",
-    "emoji": "🩺",
+    "emoji": "🧑‍⚕️",
     "level": 3,
     "sounds": [
       "duh",
@@ -4167,7 +4167,7 @@
   },
   {
     "word": "bag",
-    "emoji": "🎒",
+    "emoji": "👜",
     "level": 1,
     "sounds": [
       "buh",
@@ -4187,7 +4187,7 @@
   },
   {
     "word": "row",
-    "emoji": "⛵",
+    "emoji": "🚣",
     "level": 1,
     "sounds": [
       "rrr",
@@ -4397,7 +4397,7 @@
   },
   {
     "word": "boy",
-    "emoji": "🧒",
+    "emoji": "👦",
     "level": 1,
     "sounds": [
       "buh",
@@ -4418,7 +4418,7 @@
   },
   {
     "word": "worm",
-    "emoji": "🐛",
+    "emoji": "🪱",
     "level": 2,
     "sounds": [
       "wuh",
@@ -4462,7 +4462,7 @@
   },
   {
     "word": "lamb",
-    "emoji": "🐐",
+    "emoji": "🐑",
     "level": 2,
     "sounds": [
       "lll",
@@ -4539,7 +4539,7 @@
   },
   {
     "word": "rose",
-    "emoji": "🌷",
+    "emoji": "🌹",
     "level": 2,
     "sounds": [
       "rrr",
@@ -4649,7 +4649,7 @@
   },
   {
     "word": "fork",
-    "emoji": "🍽",
+    "emoji": "🍴",
     "level": 2,
     "sounds": [
       "fff",
@@ -4726,7 +4726,7 @@
   },
   {
     "word": "hook",
-    "emoji": "⚓",
+    "emoji": "🪝",
     "level": 2,
     "sounds": [
       "huh",
@@ -4792,7 +4792,7 @@
   },
   {
     "word": "coin",
-    "emoji": "💰",
+    "emoji": "🪙",
     "level": 2,
     "sounds": [
       "kuh",
@@ -4803,7 +4803,7 @@
   },
   {
     "word": "cash",
-    "emoji": "💰",
+    "emoji": "💵",
     "level": 2,
     "sounds": [
       "kuh",
@@ -4814,7 +4814,7 @@
   },
   {
     "word": "boot",
-    "emoji": "👟",
+    "emoji": "🥾",
     "level": 2,
     "sounds": [
       "buh",
@@ -4847,7 +4847,7 @@
   },
   {
     "word": "taxi",
-    "emoji": "🚗",
+    "emoji": "🚕",
     "level": 2,
     "sounds": [
       "tuh",
@@ -4869,7 +4869,7 @@
   },
   {
     "word": "tram",
-    "emoji": "🚂",
+    "emoji": "🚊",
     "level": 2,
     "sounds": [
       "tuh",
@@ -4971,7 +4971,7 @@
   },
   {
     "word": "bottle",
-    "emoji": "🫙",
+    "emoji": "🍾",
     "level": 3,
     "sounds": [
       "buh",
@@ -5087,7 +5087,7 @@
   },
   {
     "word": "jacket",
-    "emoji": "👗",
+    "emoji": "🧥",
     "level": 3,
     "sounds": [
       "juh",
@@ -5100,7 +5100,7 @@
   },
   {
     "word": "gloves",
-    "emoji": "✋",
+    "emoji": "🧤",
     "level": 3,
     "sounds": [
       "guh",
@@ -5113,7 +5113,7 @@
   },
   {
     "word": "helmet",
-    "emoji": "🧢",
+    "emoji": "⛑️",
     "level": 3,
     "sounds": [
       "huh",
@@ -5476,7 +5476,7 @@
   },
   {
     "word": "beaker",
-    "emoji": "🔬",
+    "emoji": "🧪",
     "level": 4,
     "sounds": [
       "buh",
@@ -5541,7 +5541,7 @@
   },
   {
     "word": "artist",
-    "emoji": "🎨",
+    "emoji": "🧑‍🎨",
     "level": 4,
     "sounds": [
       "a",
@@ -5554,7 +5554,7 @@
   },
   {
     "word": "singer",
-    "emoji": "🎤",
+    "emoji": "🧑‍🎤",
     "level": 4,
     "sounds": [
       "sss",
@@ -5606,7 +5606,7 @@
   },
   {
     "word": "prince",
-    "emoji": "👑",
+    "emoji": "🤴",
     "level": 4,
     "sounds": [
       "puh",
@@ -5658,7 +5658,7 @@
   },
   {
     "word": "beaver",
-    "emoji": "🦔",
+    "emoji": "🦫",
     "level": 4,
     "sounds": [
       "buh",
@@ -5727,7 +5727,7 @@
   },
   {
     "word": "glasses",
-    "emoji": "🕶",
+    "emoji": "👓",
     "level": 4,
     "sounds": [
       "guh",
@@ -5922,7 +5922,7 @@
   },
   {
     "word": "cricket",
-    "emoji": "🪲",
+    "emoji": "🦗",
     "level": 4,
     "sounds": [
       "kuh",
@@ -6335,7 +6335,7 @@
   },
   {
     "word": "polarbear",
-    "emoji": "🐻",
+    "emoji": "🐻‍❄️",
     "level": 5,
     "sounds": [
       "puh",
@@ -6816,7 +6816,7 @@
   },
   {
     "word": "playground",
-    "emoji": "🏫",
+    "emoji": "🛝",
     "level": 5,
     "sounds": [
       "puh",
@@ -6877,7 +6877,7 @@
   },
   {
     "word": "horn",
-    "emoji": "🎺",
+    "emoji": "📯",
     "level": 3,
     "sounds": [
       "huh",

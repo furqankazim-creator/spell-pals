@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useStore, weeklySummary } from '../store/useStore';
-import { WORDS } from '../data/words';
+import { PICTURE_WORDS } from '../data/words';
 import { LEVELS, levelInfo } from '../data/levels';
 import Pic from '../components/Pic';
 import { AVATARS } from '../data/extras';
@@ -378,7 +378,7 @@ export default function ParentScreen() {
                 Tap up to 8 priority words for games to present first in rounds:
               </Text>
               <View style={styles.chipsRow}>
-                {WORDS.filter((x) => x.level === profile.level)
+                {PICTURE_WORDS.filter((x) => x.level === profile.level)
                   .slice(0, 60)
                   .map((wd) => {
                     const isFocus = focus.includes(wd.word);

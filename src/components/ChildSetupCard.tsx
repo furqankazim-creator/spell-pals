@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useStore } from '../store/useStore';
 import { AVATARS } from '../data/extras';
-import { WORDS } from '../data/words';
+import { PICTURE_WORDS } from '../data/words';
 import { LEVELS, ageToLevel, levelInfo } from '../data/levels';
 import { shuffle } from '../lib/game';
 import { speak } from '../lib/audio';
@@ -31,7 +31,7 @@ export default function ChildSetupCard({ onSaved, onCancel, title, subtitle }: P
   const level = ageToLevel(age);
   const info = levelInfo(level);
   const sampleWords = useMemo(
-    () => shuffle(WORDS.filter((w) => w.level === level)).slice(0, 4),
+    () => shuffle(PICTURE_WORDS.filter((w) => w.level === level)).slice(0, 4),
     [level]
   );
 

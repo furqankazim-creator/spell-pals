@@ -1,7 +1,7 @@
 // Checks words + stories for mistakes. Run: npx tsx scripts/verify-content.ts
 import * as fs from 'fs';
 import { STORIES } from '../src/data/stories';
-import { WORDS } from '../src/data/words';
+import { WORDS, PICTURE_WORDS } from '../src/data/words';
 
 const imgSrc = fs.readFileSync('src/data/emojiImages.ts', 'utf8');
 const hasImage = (e: string) => imgSrc.includes(`'${e.replace(/️/g, '')}':`);
@@ -13,6 +13,12 @@ WORDS.forEach((w) => {
   if (!/^[a-z]+$/.test(w.word)) problems.push(`bad word format: ${w.word}`);
   if (w.sounds.length !== w.word.length && w.level >= 4) problems.push(`sound count: ${w.word}`);
   if (!hasImage(w.emoji)) problems.push(`no picture for word ${w.word} ${w.emoji}`);
+});
+const seenPic = new Map<string, string>();
+PICTURE_WORDS.forEach((w) => {
+  const other = seenPic.get(w.emoji);
+  if (other) problems.push(`same picture: ${other} / ${w.word} ${w.emoji}`);
+  seenPic.set(w.emoji, w.word);
 });
 const ids = new Set<string>();
 STORIES.forEach((s) => {

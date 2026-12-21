@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useStore } from '../store/useStore';
 import { AVATARS } from '../data/extras';
-import { WORDS } from '../data/words';
+import { PICTURE_WORDS } from '../data/words';
 import { ageToLevel, levelInfo } from '../data/levels';
 import { shuffle } from '../lib/game';
 import { speak } from '../lib/audio';
@@ -34,7 +34,7 @@ export default function SetupScreen() {
   const level = ageToLevel(age);
   const info = levelInfo(level);
   const sample = useMemo(
-    () => shuffle(WORDS.filter((w) => w.level === level)).slice(0, 4),
+    () => shuffle(PICTURE_WORDS.filter((w) => w.level === level)).slice(0, 4),
     [level]
   );
   const display = name.trim() || 'your child';

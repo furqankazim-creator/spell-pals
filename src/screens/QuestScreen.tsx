@@ -41,6 +41,16 @@ export default function QuestScreen() {
   const startRef = useRef(Date.now());
   const curQ = stage.questions[questionIdx] || stage.questions[0];
 
+  // Shuffled so the right answer is not always first
+  const shuffledChoices = useMemo(() => {
+    const list = [...curQ.choices];
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+    return list;
+  }, [curQ]);
+
   // Letter tiles for spell phase (Phase 2 & 3)
   const letters = useMemo(() => {
     const base = curQ.word.toLowerCase().split('');
@@ -268,7 +278,7 @@ export default function QuestScreen() {
           {/* Challenge Interaction (Phase 1 = Riddle Choices, Phase 2 & 3 = Speller Tile Cipher) */}
           {questionIdx === 0 ? (
             <View style={styles.choicesRow}>
-              {curQ.choices.map((c) => (
+              {shuffledChoices.map((c) => (
                 <Pressable
                   key={c}
                   onPress={() => onSelectChoice(c)}
