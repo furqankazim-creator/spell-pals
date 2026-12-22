@@ -19,6 +19,7 @@ We designed it to collect nothing about your child.
 When a parent or child sets up the app, it stores the following **only on that device**:
 
 - the child's first name (or nickname), age and chosen buddy picture;
+- any picture a grown-up chooses for a Star Word (picked with the phone's own photo picker; the app never browses your photo library, and the picture stays on the device);
 - play progress: levels, stars, stickers, words practised, stories read, adventure-map progress and daily play time;
 - the parent settings (sound on or off, daily goal, the grown-ups PIN).
 

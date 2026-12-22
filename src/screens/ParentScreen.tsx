@@ -13,6 +13,7 @@ import ParentGate from '../components/ParentGate';
 import BigButton from '../components/BigButton';
 import { MAP_WORLDS, getStagesForLevel } from '../data/mapStages';
 import ChildTopBar from '../components/ChildTopBar';
+import BloomFocusPromoCard from '../components/BloomFocusPromoCard';
 import StarWordImageUpload from '../components/StarWordImageUpload';
 import { useLayout } from '../lib/useLayout';
 
@@ -638,6 +639,9 @@ export default function ParentScreen() {
                 </Pressable>
               </View>
             </View>
+
+            {/* More apps from the publisher: inside the PIN-protected area only */}
+            <BloomFocusPromoCard onPress={() => router.push('/bloom-focus')} />
 
             {/* Publisher Info */}
             <Pressable

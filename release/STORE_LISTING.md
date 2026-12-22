@@ -59,7 +59,7 @@ Education (Google Play: Education → Kids / Educational; App Store: Education, 
 ## Privacy answers
 - **Google Play Data safety:** "No data collected", "No data shared". Link the privacy policy URL (publish `PRIVACY_POLICY.md` on a web page).
 - **App Store privacy labels:** "Data Not Collected".
-- **Permissions requested:** none beyond internet access for the framework. Camera, microphone and location are blocked in the app config.
+- **Permissions requested:** none. Camera, microphone, location and photo/storage permissions are blocked in the app config; a grown-up adds a Star Word picture through the phone's own photo picker.
 
 ## Screenshots to prepare (take on a real phone, portrait)
 1. Home with the logo, word of the day and games

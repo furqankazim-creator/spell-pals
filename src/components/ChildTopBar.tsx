@@ -25,7 +25,7 @@ export default function ChildTopBar() {
         <View style={styles.avatarWrap}><Pic emoji={profile.avatar} size={compact ? 28 : 34} /></View>
         <View style={styles.profileTextWrap}>
           <Text style={[styles.hello, compact && styles.helloCompact]} numberOfLines={1}>Hi, {profile.name}!</Text>
-          <Text style={[styles.stickerText, compact && styles.stickerTextCompact]} numberOfLines={1}>★ {stickers.length} stickers collected</Text>
+          <Text style={[styles.stickerText, compact && styles.stickerTextCompact]} numberOfLines={2}>★ {stickers.length} stickers collected</Text>
         </View>
       </Pressable>
 
@@ -112,7 +112,7 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     shadowOffset: { width: 0, height: 2 },
   },
-  mapPillCompact: { minWidth: 100, minHeight: 52, paddingHorizontal: 14, paddingVertical: 7 },
+  mapPillCompact: { minWidth: 84, minHeight: 52, paddingHorizontal: 14, paddingVertical: 7 },
   mapIcon: { fontSize: 18, marginRight: 6 },
   mapText: { fontSize: 18, fontFamily: 'Baloo2_800ExtraBold', color: '#92400E' },
   mapTextCompact: { fontSize: 16 },

@@ -57,7 +57,12 @@ export default function GameScreen({ game }: { game: GameId }) {
   const recordSession = useStore((s) => s.recordSession);
   const earnSticker = useStore((s) => s.earnSticker);
   const addMinutes = useStore((s) => s.addMinutes);
-  const info = levelInfo(profile.level);
+  // The level is fixed for one game: an automatic level change applies from the next one,
+  // so the words and tiles never swap while the child is playing.
+  const loaded = useStore((s) => s.loaded);
+  const [replay, setReplay] = useState(0);
+  const level = useMemo(() => useStore.getState().profile.level, [loaded, replay]);
+  const info = levelInfo(level);
 
   const customWords = useStore((s) => s.profile.customWords ?? []);
 
@@ -65,22 +70,22 @@ export default function GameScreen({ game }: { game: GameId }) {
   const rounds: Round[] = useMemo(() => {
     const first = forced ? wordByName(forced) : undefined;
     if (game === 'rhyme') {
-      return shuffle(familiesFor(profile.level)).slice(0, TOTAL).map((f) => {
+      return shuffle(familiesFor(level)).slice(0, TOTAL).map((f) => {
         const target = rand(f.words);
-        const w: Word = wordByName(target) ?? { word: target, emoji: '🎵', level: profile.level as Word['level'], sounds: [] };
+        const w: Word = wordByName(target) ?? { word: target, emoji: '🎵', level: level as Word['level'], sounds: [] };
         return { word: w, mode: 'start' as const, rhymeAnswers: f.words.filter((x) => x !== target), rhymeTarget: target };
       });
     }
-    const only = game === 'sound' ? (w: Word) => w.word.length <= 7 : undefined;
-    const rest = pickProgressiveWords(TOTAL, profile.level, [...profile.focusWords, ...storyWords.slice(-3)], attempts, only, customWords);
+    const only = game === 'sound' ? (w: Word) => w.word.length <= 7 && w.sounds.length > 0 : undefined;
+    const rest = pickProgressiveWords(TOTAL, level, [...profile.focusWords, ...storyWords.slice(-3)], attempts, only, customWords);
     const list = first ? [first, ...rest.filter((w) => w.word !== first.word)].slice(0, TOTAL) : rest;
     return list.map((w) => ({
       word: w,
-      mode: profile.level >= 3 && w.word.length > 3 && Math.random() < 0.35 ? ('end' as const) : ('start' as const),
+      mode: level >= 3 && w.word.length > 3 && Math.random() < 0.35 ? ('end' as const) : ('start' as const),
       rhymeAnswers: [],
     }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [forced, game, profile.level]);
+  }, [forced, game, level]);
 
   const [round, setRound] = useState(0);
   const [slots, setSlots] = useState<string[]>([]);
@@ -108,7 +113,7 @@ export default function GameScreen({ game }: { game: GameId }) {
   const targetLetter = cur.mode === 'end' ? word.word[word.word.length - 1] : word.word[0];
 
   // Dynamic round rules & stage complexity
-  const rules = rulesForRound(profile.level, round, TOTAL);
+  const rules = rulesForRound(level, round, TOTAL);
   const stageInfo = roundStageInfo(round, TOTAL);
 
   const letters = useMemo(() => {
@@ -281,14 +286,14 @@ export default function GameScreen({ game }: { game: GameId }) {
           stickerEmoji="⭐"
           stickerLabel="Super Star"
           stars={sessionWrong.current === 0 ? 3 : sessionWrong.current <= 3 ? 2 : 1}
-          level={profile.level}
+          level={level}
           levelName={info.name}
           levelEmoji={info.emoji}
           totalRounds={TOTAL}
           xpEarned={totalXpRef.current}
           doneLabel={stage ? 'Back to the map' : 'Back to Home'}
           onDone={() => router.replace(stage ? '/map' : '/')}
-          onAgain={() => { sessionWrong.current = 0; streakRef.current = 0; totalXpRef.current = 0; setRound(0); setTries(0); setDone(false); }}
+          onAgain={() => { sessionWrong.current = 0; streakRef.current = 0; totalXpRef.current = 0; setRound(0); setTries(0); setDone(false); setReplay((n) => n + 1); }}
           rewardsOn={profile.rewardsOn}
         />
       </ScreenShell>
@@ -314,7 +319,7 @@ export default function GameScreen({ game }: { game: GameId }) {
         </View>
 
         <Text style={styles.journeySub}>
-          {info.emoji} Level {profile.level}: {info.name} · Round {currentMajorRound} of 3 (Word {round + 1} of {TOTAL})
+          {info.emoji} Level {level}: {info.name} · Round {currentMajorRound} of 3 (Word {round + 1} of {TOTAL})
         </Text>
 
         {/* 3-Round Stage Progression */}

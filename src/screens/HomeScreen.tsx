@@ -5,8 +5,6 @@ import { useStore } from '../store/useStore';
 import { GAMES, GameId } from '../data/extras';
 import { levelInfo } from '../data/levels';
 import { speak, playSfx } from '../lib/audio';
-import BloomFocusPromoCard from '../components/BloomFocusPromoCard';
-import HopeBridgePublisherCard from '../components/HopeBridgePublisherCard';
 import ScreenShell from '../components/ScreenShell';
 import Pic from '../components/Pic';
 import { colors } from '../theme/colors';
@@ -202,9 +200,6 @@ export default function HomeScreen() {
           );
         })}
       </View>
-
-      <BloomFocusPromoCard onPress={() => router.push('/bloom-focus')} />
-      <HopeBridgePublisherCard onPress={() => router.push('/about-hope-bridge')} />
     </ScreenShell>
   );
 }
@@ -226,6 +221,7 @@ const styles = StyleSheet.create({
   },
   childHubMain: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     gap: 10,
   },
@@ -241,7 +237,7 @@ const styles = StyleSheet.create({
   },
   childInfoBox: {
     flex: 1,
-    minWidth: 0,
+    minWidth: 100,
     justifyContent: 'center',
   },
   childNameRow: {
@@ -277,6 +273,7 @@ const styles = StyleSheet.create({
     marginTop: 1,
   },
   childActionsRow: {
+    marginLeft: 'auto',
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
@@ -337,14 +334,16 @@ const styles = StyleSheet.create({
   },
   statsRow: {
     flexDirection: 'row',
-    gap: 10,
+    flexWrap: 'wrap',
+    gap: 8,
     marginTop: 12,
     paddingTop: 12,
     borderTopWidth: 1,
     borderTopColor: '#F1F5F9',
   },
   statPill: {
-    flex: 1,
+    flexGrow: 1,
+    paddingHorizontal: 8,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',

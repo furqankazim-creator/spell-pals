@@ -482,7 +482,7 @@ const QUIZ: Record<number, string[][]> = {
     ["book", "📖", "What does Sir Cedric read by candlelight?", "It has pages and a cover", "cook", "boot"],
     ["tower", "🗼", "Where does the knight keep watch?", "A very tall, thin building", "towel", "power"],
     ["deer", "🦌", "Who peeks out between the trees?", "A shy animal with antlers", "dear", "door"],
-    ["bear", "🐻", "Who is fishing for supper in the river?", "Big, furry and loves honey", "pear", "beer"],
+    ["bear", "🐻", "Who is fishing for supper in the river?", "Big, furry and loves honey", "pear", "deer"],
     ["forest", "🌲", "Where do all the tall trees grow?", "A home for many animals", "frost", "fossil"],
     ["road", "🛣️", "What do travellers follow to the shrine?", "Cars and carts drive on it", "read", "toad"],
     ["moon", "🌙", "What lights the path at night?", "It is high in the dark sky", "moan", "noon"],

@@ -8,8 +8,7 @@ export default function StarWordImageUpload({ value, emoji, onChange }: { value:
   const [dragging, setDragging] = useState(false);
 
   const pickNative = async () => {
-    const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!permission.granted) return;
+    // The system photo picker needs no permission: the app never reads the photo library itself.
     const result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ['images'],
       allowsEditing: true,

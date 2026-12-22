@@ -19,16 +19,11 @@ import { colors } from '../src/theme/colors';
 if (Platform.OS === 'web' && typeof document !== 'undefined') {
   const fontStyleId = 'spell-pals-web-typography';
   if (!document.getElementById(fontStyleId)) {
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = 'https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap';
-    document.head.appendChild(link);
-
     const style = document.createElement('style');
     style.id = fontStyleId;
     style.innerHTML = `
       * {
-        font-family: 'Baloo 2', 'Baloo2_700Bold', cursive, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+        font-family: 'Baloo2_700Bold', 'Baloo 2', cursive, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
         font-weight: 700;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
@@ -41,6 +36,7 @@ if (Platform.OS === 'web' && typeof document !== 'undefined') {
       [class*="badge"], [class*="Badge"],
       [class*="button"], [class*="Button"],
       [class*="ExtraBold"], [class*="extraBold"] {
+        font-family: 'Baloo2_800ExtraBold', 'Baloo2_700Bold', sans-serif !important;
         font-weight: 800 !important;
       }
     `;

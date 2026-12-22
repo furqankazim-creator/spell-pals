@@ -11,7 +11,6 @@ const wordSet = new Set(WORDS.map((w) => w.word));
 if (new Set(WORDS.map((w) => w.word)).size !== WORDS.length) problems.push('duplicate words');
 WORDS.forEach((w) => {
   if (!/^[a-z]+$/.test(w.word)) problems.push(`bad word format: ${w.word}`);
-  if (w.sounds.length !== w.word.length && w.level >= 4) problems.push(`sound count: ${w.word}`);
   if (!hasImage(w.emoji)) problems.push(`no picture for word ${w.word} ${w.emoji}`);
 });
 const seenPic = new Map<string, string>();

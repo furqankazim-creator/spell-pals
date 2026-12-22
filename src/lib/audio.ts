@@ -1,5 +1,11 @@
 import * as Speech from 'expo-speech';
-import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
+import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
+
+// Children often hold a phone with the silent switch on; the app has its own Sound setting.
+setAudioModeAsync({ playsInSilentMode: true }).catch(() => { /* not supported on this device */ });
+
+/** All content is English, so never read it with the phone's own language voice. */
+const say = (text: string, options: Speech.SpeechOptions) => Speech.speak(text, { language: 'en-US', ...options });
 
 let soundOn = true;
 export function setSoundOn(on: boolean) { soundOn = on; if (!on) Speech.stop(); }
@@ -7,14 +13,14 @@ export function setSoundOn(on: boolean) { soundOn = on; if (!on) Speech.stop(); 
 /** Device text-to-speech — no recorded voice is bundled. */
 export function speak(text: string, opts: { slow?: boolean; pitch?: number; delay?: number } = {}) {
   if (!soundOn) return;
-  const go = () => { Speech.stop(); Speech.speak(text, { rate: opts.slow ? 0.6 : 0.88, pitch: opts.pitch ?? 1.1 }); };
+  const go = () => { Speech.stop(); say(text, { rate: opts.slow ? 0.6 : 0.88, pitch: opts.pitch ?? 1.1 }); };
   if (opts.delay) setTimeout(go, opts.delay); else go();
 }
 
 export function speakSounds(sounds: string[]) {
   if (!soundOn) return;
   Speech.stop();
-  sounds.forEach((s) => Speech.speak(s, { rate: 0.6 }));
+  sounds.forEach((s) => say(s, { rate: 0.6 }));
 }
 
 export function stopSpeaking() { Speech.stop(); }
@@ -99,7 +105,7 @@ export function readAloud(words: string[], onWord: (index: number) => void, onDo
     t += (260 + w.replace(/[^a-zA-Z]/g, '').length * 75 + (/[.!?]$/.test(w) ? 380 : /[,;:]$/.test(w) ? 200 : 0)) * (0.85 / rate);
   });
   const finish = () => { if (finished || cancelled) return; finished = true; timers.forEach(clearTimeout); onDone(); };
-  Speech.speak(words.join(' '), {
+  say(words.join(' '), {
     rate, pitch: 1.1,
     onBoundary: (e: { charIndex: number }) => {
       if (cancelled) return;

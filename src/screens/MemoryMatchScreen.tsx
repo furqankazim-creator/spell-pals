@@ -24,18 +24,21 @@ export default function MemoryMatchScreen() {
   const recordAttempt = useStore((s) => s.recordAttempt);
   const profile = useStore((s) => s.profile);
   const attempts = useStore((s) => s.attempts);
-  const pairs = rulesFor(profile.level).memoryPairs;
+  // Fixed for one game, so an automatic level change never reshuffles the cards mid-play.
+  const loaded = useStore((s) => s.loaded);
+  const level = useMemo(() => useStore.getState().profile.level, [loaded]);
+  const pairs = rulesFor(level).memoryPairs;
   const cols = pairs >= 8 ? 4 : 3;
   const customWords = useStore((s) => s.profile.customWords ?? []);
   const cards: Card[] = useMemo(() => {
-    const words = pickWords(pairs, profile.level, profile.focusWords, attempts, (w) => w.word.length <= 8, customWords);
+    const words = pickWords(pairs, level, profile.focusWords, attempts, (w) => w.word.length <= 8, customWords);
     const deck = words.flatMap((w: Word) => [
       { key: `${w.word}-pic`, word: w.word, emoji: w.emoji, imageUri: w.imageUri },
       { key: `${w.word}-word`, word: w.word, text: w.word.toUpperCase() },
     ]);
     return shuffle(deck);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pairs, profile.level]);
+  }, [pairs, level]);
   const [flipped, setFlipped] = useState<number[]>([]);
   const [matched, setMatched] = useState<string[]>([]);
   const [done, setDone] = useState(false);
